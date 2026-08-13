@@ -156,9 +156,6 @@ def deprecated[**P, R](
 ) -> Callable[P, R]: ...
 @overload
 def deprecated(func: str, message: None = None) -> _Decorator: ...
-def deprecated(
-    func: Callable[..., object] | str, message: str | None = None
-) -> Callable[..., object] | _Decorator: ...
 
 ### deprecated end
 

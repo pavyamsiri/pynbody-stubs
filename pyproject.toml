@@ -21,9 +21,11 @@ build-backend = "hatchling.build"
 
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/pynbody-stubs"]
+packages = ["pynbody-stubs"]
 
 [tool.pyright]
+venvPath = "."
+venv = ".venv"
 exclude = [
   "**/__pycache__",
   "**/.mypy_cache",
@@ -32,7 +34,7 @@ exclude = [
   "**/.venv",
 ]
 ignore = [".venv"]
-stubPath = "src"
+stubPath = "."
 pythonPlatform = "All"
 typeCheckingMode = "strict"
 deprecateTypingAliases = true
@@ -68,3 +70,10 @@ reportInvalidStubStatement = false
 reportUnusedCallResult = false
 reportUnusedExpression = false
 
+[dependency-groups]
+dev = [
+    "basedmypy>=2.10.0",
+    "basedpyright>=1.39.9",
+    "pyrefly>=1.2.0",
+    "ty>=0.0.71",
+]

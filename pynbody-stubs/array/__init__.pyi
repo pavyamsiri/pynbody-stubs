@@ -6,7 +6,8 @@ import numpy as np
 from numpy import typing as npt
 from optype import numpy as onp
 
-from .. import family, units
+from .. import family as _family
+from .. import units as _units
 from ..snapshot.simsnap import SimSnap
 from . import shared
 
@@ -18,7 +19,7 @@ __all__: list[str] = [
 ]
 
 type _ShapeLike = SupportsIndex | Sequence[SupportsIndex]
-type _UnitConvertible = units.UnitBase | str | int | float
+type _UnitConvertible = _units.UnitBase | str | int | float
 type _ToIndex = SupportsIndex | slice | EllipsisType | onp.AnyIntegerArray | None
 type _ToIndices = _ToIndex | tuple[_ToIndex, ...]
 type _SliceType = slice[int | None, int | None, int | None]
@@ -39,14 +40,14 @@ class SimArray[T: np.generic = np.generic](np.ndarray[tuple[Any, ...], np.dtype[
     def __init__(
         self,
         data: npt.ArrayLike,
-        units: str | units.UnitBase | None = None,
+        units: str | _units.UnitBase | None = None,
         sim: SimSnap | None = None,
         **kwargs: dict[str, object],
     ) -> None: ...
     def __new__(
         cls,
         data: npt.ArrayLike,
-        units: str | units.UnitBase | None = None,
+        units: str | _units.UnitBase | None = None,
         sim: SimSnap | None = None,
         **kwargs: dict[str, object],
     ) -> Self: ...
@@ -54,11 +55,11 @@ class SimArray[T: np.generic = np.generic](np.ndarray[tuple[Any, ...], np.dtype[
     def ufunc_rule[**P](
         *for_ufuncs: Any,
     ) -> Callable[
-        [Callable[P, units.UnitBase | tuple[units.UnitBase, tuple[Any, ...]]]],
-        Callable[P, units.UnitBase | tuple[units.UnitBase, tuple[Any, ...]]],
+        [Callable[P, _units.UnitBase | tuple[_units.UnitBase, tuple[Any, ...]]]],
+        Callable[P, _units.UnitBase | tuple[_units.UnitBase, tuple[Any, ...]]],
     ]: ...
     @property
-    def units(self) -> units.UnitBase: ...
+    def units(self) -> _units.UnitBase: ...
     @units.setter
     def units(self, u: _UnitConvertible) -> None: ...
     @property
@@ -68,9 +69,9 @@ class SimArray[T: np.generic = np.generic](np.ndarray[tuple[Any, ...], np.dtype[
     @sim.setter
     def sim(self, s: SimSnap) -> None: ...
     @property
-    def family(self) -> family.Family | None: ...
+    def family(self) -> _family.Family | None: ...
     @family.setter
-    def family(self, fam: family.Family) -> None: ...
+    def family(self, fam: _family.Family) -> None: ...
     def conversion_context(self) -> dict[str, float]: ...
     def __setslice__(self, a: int, b: int, to: SimArray[T]) -> None: ...
     def abs(self, *args: object, **kwargs: dict[str, object]) -> SimArray[T]: ...
@@ -112,9 +113,9 @@ class IndexedSimArray[T: np.generic]:
     @property
     def ndim(self) -> int: ...
     @property
-    def units(self) -> units.UnitBase: ...
+    def units(self) -> _units.UnitBase: ...
     @units.setter
-    def units(self, u: units.UnitBase) -> None: ...
+    def units(self, u: _units.UnitBase) -> None: ...
     @property
     def sim(self) -> SimSnap | None: ...
     @sim.setter
