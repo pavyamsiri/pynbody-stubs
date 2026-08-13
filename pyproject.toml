@@ -87,5 +87,6 @@ dev = [
     "basedpyright>=1.39.9",
     "pyrefly>=1.2.0",
     "ruff>=0.16.2",
+    "scipy-stubs>=1.18.0.1",
     "ty>=0.0.71",
 ]

@@ -27,6 +27,9 @@ basedpyright:
 basedmypy:
     .venv/bin/mypy --no-incremental --no-strict --strict --disable-error-code=explicit-any --disable-error-code=misc --disable-error-code=explicit-override --disable-error-code=override --disable-error-code=type-arg --disable-error-code=import-untyped --disable-error-code=subclass-any --disable-error-code=no-any-unimported --disable-error-code=attr-defined --python-executable {{python}} --python-version 3.13 {{stubs}} {{typing_tests}}
 
+basedmypy-audit:
+    .venv/bin/mypy --no-incremental --no-strict --strict --disable-error-code=explicit-any --disable-error-code=misc --python-executable {{python}} --python-version 3.13 {{stubs}} {{typing_tests}}
+
 ty:
     .venv/bin/ty check --python .venv --extra-search-path . {{stubs}} {{typing_tests}}
 

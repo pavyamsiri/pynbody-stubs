@@ -5,6 +5,7 @@ import pynbody
 from optype import numpy as onp
 from pynbody import gravity
 from pynbody.analysis import angmom, morphology
+from pynbody.analysis.profile import FourierProfile, Profile, QuantileProfile
 from pynbody.array import SimArray
 from pynbody.kdtree import KDTree, NeighborList
 from pynbody.snapshot import SimSnap
@@ -29,6 +30,31 @@ assert_type(angmom.ang_mom_vec(snap), SimArray[np.float32] | SimArray[np.float64
 assert_type(angmom.spin_parameter(snap), float)
 assert_type(angmom.faceon(snap), Transformation)
 assert_type(morphology.decomp(snap), None)
+
+profile = Profile(snap, nbins=10, ndim=3, type="equaln")
+assert_type(profile["rbins"], SimArray[np.float32] | SimArray[np.float64])
+assert_type(profile["fourier"], FourierProfile)
+assert_type(
+    profile["density"],
+    SimArray[np.float32]
+    | SimArray[np.float64]
+    | onp.Array1D[np.float32]
+    | onp.Array1D[np.float64]
+    | onp.Array1D[np.int64]
+    | FourierProfile,
+)
+assert_type(profile.create_particle_array("density"), None)
+
+quantiles = QuantileProfile(snap, q=(0.16, 0.84), nbins=10)
+assert_type(
+    quantiles["mass"],
+    SimArray[np.float32]
+    | SimArray[np.float64]
+    | onp.Array1D[np.float32]
+    | onp.Array1D[np.float64]
+    | onp.Array1D[np.int64]
+    | FourierProfile,
+)
 
 kernel = kernels.create_kernel("wendlandc2")
 assert_type(kernel, kernels.KernelBase)
