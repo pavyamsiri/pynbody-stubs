@@ -1,6 +1,6 @@
 from collections.abc import Callable, Sequence
 from types import EllipsisType
-from typing import Any, Self, SupportsIndex, overload, override
+from typing import Self, SupportsIndex, overload, override
 
 import numpy as np
 from numpy import typing as npt
@@ -26,7 +26,7 @@ type _SliceType = slice[int | None, int | None, int | None]
 type _IndexArray = onp.AnyIntegerArray | Sequence[int]
 type _IndexOrSlice = _IndexArray | _SliceType
 
-class SimArray[T: np.generic = np.generic](np.ndarray[tuple[Any, ...], np.dtype[T]]):
+class SimArray[T: np.generic = np.generic](np.ndarray[tuple[int, ...], np.dtype[T]]):
     @property
     def ancestor(self) -> SimArray[T]: ...
     @property
@@ -53,10 +53,10 @@ class SimArray[T: np.generic = np.generic](np.ndarray[tuple[Any, ...], np.dtype[
     ) -> Self: ...
     @staticmethod
     def ufunc_rule[**P](
-        *for_ufuncs: Any,
+        *for_ufuncs: np.ufunc,
     ) -> Callable[
-        [Callable[P, _units.UnitBase | tuple[_units.UnitBase, tuple[Any, ...]]]],
-        Callable[P, _units.UnitBase | tuple[_units.UnitBase, tuple[Any, ...]]],
+        [Callable[P, _units.UnitBase | tuple[_units.UnitBase, tuple[object, ...]]]],
+        Callable[P, _units.UnitBase | tuple[_units.UnitBase, tuple[object, ...]]],
     ]: ...
     @property
     def units(self) -> _units.UnitBase: ...

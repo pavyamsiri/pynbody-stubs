@@ -1,33 +1,33 @@
 from collections.abc import Callable, Iterable, Iterator
-from typing import Any
 
-import numpy as np
+from optype import numpy as onp
 
-from .. import family as family
-from .. import util as util
+from ..family import Family
+
+type _Instruction = tuple[int, slice | onp.AnyIntegerArray | None, slice | None]
 
 class LoadControl:
-    mem_num_particles: Any
-    disk_num_particles: Any
-
+    mem_num_particles: int
+    disk_num_particles: int
+    mem_family_slice: dict[Family, slice]
     def __init__(
         self,
-        family_slice: dict[family.Family, slice],
+        family_slice: dict[Family, slice],
         max_chunk: int,
-        clauses: np.ndarray | None,
+        clauses: onp.AnyIntegerArray | None,
     ) -> None: ...
-    def generate_family_id_lists(self) -> Any: ...
+    def generate_family_id_lists(self) -> None: ...
     def iterate_with_interrupts(
         self,
-        families_on_disk: list[family.Family],
-        families_in_memory: list[family.Family],
+        families_on_disk: list[Family],
+        families_in_memory: list[Family],
         disk_interrupt_points: Iterable[int],
-        disk_interrupt_fn: Callable[..., object],
+        disk_interrupt_fn: Callable[[int], object],
         multiskip: bool = False,
-    ) -> Any: ...
+    ) -> Iterator[_Instruction]: ...
     def iterate(
         self,
-        families_on_disk: list[family.Family],
-        families_in_memory: list[family.Family],
+        families_on_disk: list[Family],
+        families_in_memory: list[Family],
         multiskip: bool = False,
-    ) -> Iterator[tuple[int, slice | None, slice | None]]: ...
+    ) -> Iterator[_Instruction]: ...

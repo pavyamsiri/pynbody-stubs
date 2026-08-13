@@ -1,3 +1,8 @@
-from typing import Any
+import numpy as np
 
-def calculate(sim: Any, ion: str = "hi", selfshield: bool = False) -> Any: ...
+from ..array import SimArray
+from ..snapshot.simsnap import SimSnap
+
+def calculate(
+    sim: SimSnap, ion: str = "hi", selfshield: bool = False
+) -> SimArray[np.float32] | SimArray[np.float64]: ...

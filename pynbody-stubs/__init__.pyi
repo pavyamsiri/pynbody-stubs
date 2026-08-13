@@ -1,5 +1,4 @@
 from configparser import ConfigParser
-from typing import Any
 
 from . import analysis as analysis
 from . import family as family
@@ -9,11 +8,12 @@ from . import halo as halo
 from . import plot as plot
 from . import sph as sph
 from . import units as units
+from .configuration import Config
 from .family import Family as Family
 from .snapshot import load as load
 from .snapshot.simsnap import SimSnap
 
-config: dict[str, Any]
+config: Config
 config_parser: ConfigParser
 
 def new(

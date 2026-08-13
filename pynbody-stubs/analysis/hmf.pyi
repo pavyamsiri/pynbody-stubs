@@ -1,109 +1,143 @@
-from typing import Any
+import logging
+from collections.abc import Callable, Sequence
+from typing import overload, override
 
-from .. import configuration as configuration
-from .. import units as units
-from .. import util as util
-from . import cosmology as cosmology
+import numpy as np
+from optype import numpy as onp
 
-logger: Any
+from ..array import SimArray
+from ..halo import HaloCatalogue
+from ..snapshot.simsnap import SimSnap
+
+type _FloatArray = onp.Array1D[np.floating] | SimArray[np.floating]
+type _Numeric = float | np.floating | _FloatArray
+type _PowerSpectrumSpec = type[PowerSpectrum] | PowerSpectrum
+type _FilterSpec = type[FieldFilter] | FieldFilter
+type _Kernel = str | Callable[..., _Numeric]
+
+logger: logging.Logger
 
 class FieldFilter:
-    def M_to_R(self, M: Any) -> Any: ...
-    def R_to_M(self, R: Any) -> Any: ...
+    gammaF: float
+    rho_bar: float | np.floating
+    def M_to_R(self, M: _Numeric) -> _Numeric: ...
+    def R_to_M(self, R: _Numeric) -> _Numeric: ...
     @staticmethod
-    def Wk(kR: Any) -> Any: ...
+    def Wk(kR: _Numeric) -> _Numeric: ...
 
 class TophatFilter(FieldFilter):
-    gammaF: Any
-    rho_bar: Any
-
-    def __init__(self, context: Any) -> None: ...
+    def __init__(self, context: SimSnap) -> None: ...
     @staticmethod
-    def Wk(kR: Any) -> Any: ...
+    @override
+    def Wk(kR: _Numeric) -> _Numeric: ...
 
 class GaussianFilter(FieldFilter):
-    gammaF: Any
-    rho_bar: Any
-
-    def __init__(self, context: Any) -> None: ...
+    def __init__(self, context: SimSnap) -> None: ...
     @staticmethod
-    def Wk(kR: Any) -> Any: ...
+    @override
+    def Wk(kR: _Numeric) -> _Numeric: ...
 
 class HarmonicStepFilter(FieldFilter):
-    gammaF: Any
-    rho_bar: Any
-
-    def __init__(self, context: Any) -> None: ...
+    def __init__(self, context: SimSnap) -> None: ...
     @staticmethod
-    def Wk(kR: Any) -> Any: ...
+    @override
+    def Wk(kR: _Numeric) -> _Numeric: ...
 
 class PowerSpectrum:
-    k: Any
-    Pk_z0_unnormalised: Any
-    min_k: Any
-    max_k: Any
-
+    k: SimArray[np.float64]
+    Pk_z0_unnormalised: SimArray[np.float64]
+    min_k: np.float64
+    max_k: np.float64
     def __init__(
         self,
-        context: Any,
-        filename: Any | None = None,
-        k: Any | None = None,
-        Pk: Any | None = None,
+        context: SimSnap,
+        filename: str | None = None,
+        k: onp.Array1D[np.floating] | None = None,
+        Pk: onp.Array1D[np.floating] | None = None,
         log_interpolation: bool = True,
     ) -> None: ...
-    def set_sigma8(self, sigma8: Any) -> Any: ...
-    def get_sigma8(self) -> Any: ...
-    def __call__(self, k: Any) -> Any: ...
+    def set_sigma8(self, sigma8: float) -> None: ...
+    def get_sigma8(self) -> float: ...
+    @overload
+    def __call__(self, k: onp.Array1D[np.floating]) -> onp.Array1D[np.float64]: ...
+    @overload
+    def __call__(self, k: float | np.floating) -> np.float64: ...
 
 class PowerSpectrumCAMB(PowerSpectrum):
     def __init__(
         self,
-        context: Any,
+        context: SimSnap,
         use_context: bool = True,
-        camb_params: Any = {},
+        camb_params: dict[str, object] = {},
         log_interpolation: bool = True,
     ) -> None: ...
 
 class BiasedPowerSpectrum(PowerSpectrum):
-    min_k: Any
-    max_k: Any
-    k: Any
-    Pk_z0_unnormalised: Any
+    def __init__(
+        self,
+        bias: float | Callable[[_Numeric], _Numeric],
+        pspec: PowerSpectrum,
+    ) -> None: ...
+    @overload
+    @override
+    def __call__(self, k: onp.Array1D[np.floating]) -> onp.Array1D[np.float64]: ...
+    @overload
+    def __call__(self, k: float | np.floating) -> np.float64: ...
 
-    def __init__(self, bias: Any, pspec: Any) -> None: ...
-    def __call__(self, k: Any) -> Any: ...
-
+@overload
 def variance(
-    M_or_R: Any, f_filter: Any = ..., powspec: Any = ..., arg_is_R: bool = False
-) -> Any: ...
-def get_neffm(mass: Any, sigma: Any) -> Any: ...
-def correlation(r: Any, powspec: Any = ...) -> Any: ...
+    M_or_R: onp.Array1D[np.floating] | Sequence[float],
+    f_filter: _FilterSpec = ...,
+    powspec: _PowerSpectrumSpec = ...,
+    arg_is_R: bool = False,
+) -> SimArray[np.float64]: ...
+@overload
+def variance(
+    M_or_R: float | np.floating,
+    f_filter: _FilterSpec = ...,
+    powspec: _PowerSpectrumSpec = ...,
+    arg_is_R: bool = False,
+) -> float: ...
+def get_neffm(
+    mass: onp.Array1D[np.floating], sigma: onp.Array1D[np.floating]
+) -> onp.Array1D[np.float64]: ...
+@overload
+def correlation(
+    r: onp.Array1D[np.floating] | Sequence[float],
+    powspec: _PowerSpectrumSpec = ...,
+) -> SimArray[np.float64]: ...
+@overload
+def correlation(r: float | np.floating, powspec: _PowerSpectrumSpec = ...) -> float: ...
 def correlation_func(
-    context: Any,
-    log_r_min: int = -3,
-    log_r_max: int = 2,
+    context: SimSnap,
+    log_r_min: float = -3,
+    log_r_max: float = 2,
     delta_log_r: float = 0.2,
-    pspec: Any = ...,
-) -> Any: ...
+    pspec: _PowerSpectrumSpec = ...,
+) -> tuple[SimArray[np.float64], SimArray[np.float64]]: ...
 def halo_mass_function(
-    context: Any,
+    context: SimSnap,
     log_M_min: float = 8.0,
     log_M_max: float = 15.0,
     delta_log_M: float = 0.1,
-    kern: str = "ST",
-    pspec: Any = ...,
+    kern: _Kernel = "ST",
+    pspec: _PowerSpectrumSpec = ...,
     delta_crit: float = 1.686,
-) -> Any: ...
+) -> tuple[SimArray[np.float64], SimArray[np.float64], SimArray[np.float64]]: ...
 def halo_bias(
-    context: Any, M: Any, kern: str = "CK", pspec: Any = ..., delta_crit: float = 1.686
-) -> Any: ...
+    context: SimSnap,
+    M: float | np.floating,
+    kern: _Kernel = "CK",
+    pspec: _PowerSpectrumSpec = ...,
+    delta_crit: float = 1.686,
+) -> float | np.floating: ...
 def simulation_halo_mass_function(
-    snapshot_or_cat: Any,
+    snapshot_or_cat: SimSnap | HaloCatalogue,
     log_M_min: float = 8.0,
     log_M_max: float = 15.0,
     delta_log_M: float = 0.1,
-    masses: Any | None = None,
-    mass_property: Any | None = None,
+    masses: onp.Array1D[np.floating] | SimArray[np.floating] | None = None,
+    mass_property: str | None = None,
     calculate_err: bool = True,
-    subsample_catalogue: Any | None = None,
-) -> Any: ...
+    subsample_catalogue: int | None = None,
+) -> tuple[SimArray[np.float64], SimArray[np.float64], SimArray[np.float64]]: ...

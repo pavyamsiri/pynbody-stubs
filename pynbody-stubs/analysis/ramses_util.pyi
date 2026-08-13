@@ -1,26 +1,31 @@
-from typing import Any
+from os import PathLike
 
+import numpy as np
 from pynbody.snapshot.ramses import RamsesSnap as RamsesSnap
 
-from .. import config_parser as config_parser
-from ..analysis.cosmology import age as age
-from ..analysis.cosmology import tau as tau
+from ..array import SimArray
+from ..filt import Filter
+from ..snapshot.simsnap import SimSnap
 from ..units import Unit as Unit
+from ..units import UnitBase
 
-ramses_utils: Any
-part2birth_path: Any
+type _Path = str | PathLike[str]
+type _TipsyUnits = tuple[UnitBase, UnitBase, UnitBase, UnitBase, UnitBase]
+
+ramses_utils: str
+part2birth_path: str
 
 def convert_to_tipsy_simple(
-    output: Any, halo: int = 0, filt: Any | None = None
-) -> Any: ...
-def get_tipsy_units(sim: Any) -> Any: ...
-def convert_to_tipsy_fullbox(s: Any, write_param: bool = True) -> Any: ...
-def write_tipsy_param(sim: Any, tipsyfile: Any) -> Any: ...
-def write_ahf_input(sim: Any, tipsyfile: Any) -> Any: ...
+    output: SimSnap, halo: int = 0, filt: Filter | None = None
+) -> None: ...
+def get_tipsy_units(sim: RamsesSnap) -> _TipsyUnits: ...
+def convert_to_tipsy_fullbox(s: RamsesSnap | str, write_param: bool = True) -> None: ...
+def write_tipsy_param(sim: RamsesSnap, tipsyfile: _Path) -> None: ...
+def write_ahf_input(sim: RamsesSnap, tipsyfile: _Path) -> None: ...
 def get_tform(
-    sim: Any,
+    sim: SimSnap,
     *,
-    times_are_proper: bool | None,
+    times_are_proper: bool,
     use_part2birth: bool | None = None,
     part2birth_path: str = ...,
-) -> Any: ...
+) -> SimArray[np.float64]: ...
