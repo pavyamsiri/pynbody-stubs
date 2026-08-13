@@ -1,15 +1,19 @@
-from typing import Any
+from os import PathLike
 
-from .. import array as array
-from .. import units as units
-from .. import util as util
-from . import HaloCatalogue as HaloCatalogue
-from . import HaloParticleIndices as HaloParticleIndices
-from .details import number_mapping as number_mapping
+from optype import numpy as onp
+
+from ..array import SimArray
+from ..snapshot import SimSnap
+from . import HaloCatalogue
 
 class VelociraptorCatalogue(HaloCatalogue):
     def __init__(
-        self, sim: Any, filename: Any | None = None, include_unbound: bool = False
+        self,
+        sim: SimSnap,
+        filename: str | PathLike[str] | None = None,
+        include_unbound: bool = False,
     ) -> None: ...
-    def get_properties_one_halo(self, halo_number: Any) -> dict: ...
-    def get_properties_all_halos(self, with_units: bool = True) -> dict: ...
+    def get_properties_one_halo(self, halo_number: int) -> dict[str, object]: ...
+    def get_properties_all_halos(
+        self, with_units: bool = True
+    ) -> dict[str, onp.ArrayND | SimArray]: ...

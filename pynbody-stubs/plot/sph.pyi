@@ -1,5 +1,6 @@
 from typing import Any
 
+# NOTE: Matplotlib's dynamically configured artist and keyword APIs are not precisely typed.
 from .. import config as config
 from .. import sph as sph
 from ..sph import renderers as renderers

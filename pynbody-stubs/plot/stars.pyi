@@ -1,5 +1,6 @@
 from typing import Any
 
+# NOTE: Matplotlib's dynamically configured artist and keyword APIs are not precisely typed.
 from .. import array as array
 from .. import filt as filt
 from .. import transformation as transformation

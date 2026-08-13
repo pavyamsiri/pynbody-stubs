@@ -1,46 +1,55 @@
 import pathlib
-from typing import Any
+from collections.abc import Sequence
+from os import PathLike
+from typing import BinaryIO
 
-from .. import array as array
-from .. import config_parser as config_parser
-from .. import family as family
-from .. import units as units
-from . import SimSnap as SimSnap
-from . import namemapper as namemapper
+import numpy as np
+from numpy import typing as npt
+from optype import numpy as onp
+
+from ..family import Family
+from .simsnap import SimSnap
+
+type _Path = str | PathLike[str]
+type _BlockName = str | bytes
+type _ParticleCounts = onp.AnyIntegerArray | Sequence[int]
+type _ParticleTypes = onp.Array1D[np.bool_]
 
 N_TYPE: int
-gtypes: Any
+gtypes: str
 
-def gadget_type(fam: Any) -> Any: ...
+def gadget_type(
+    fam: Family | list[Family] | None,
+) -> onp.AnyIntegerArray | list[int | np.integer]: ...
 
 class _GadgetBlock:
-    start: Any
-    length: Any
-    partlen: Any
-    data_type: Any
-    p_types: Any
+    start: int
+    length: int
+    partlen: int
+    data_type: npt.DTypeLike
+    p_types: _ParticleTypes
 
     def __init__(
         self,
         start: int = 0,
         length: int = 0,
         partlen: int = 0,
-        dtype: Any = ...,
-        p_types: Any = ...,
+        dtype: npt.DTypeLike = ...,
+        p_types: _ParticleTypes = ...,
     ) -> None: ...
 
 class _GadgetHeader:
-    mass: Any
-    time: Any
-    redshift: Any
+    mass: onp.Array1D[np.float64]
+    time: float
+    redshift: float
     flag_sfr: bool
     flag_feedback: bool
     flag_cooling: bool
-    num_files: Any
-    BoxSize: Any
-    Omega0: Any
-    OmegaLambda: Any
-    HubbleParam: Any
+    num_files: int
+    BoxSize: float
+    Omega0: float
+    OmegaLambda: float
+    HubbleParam: float
     flag_stellarage: bool
     flag_metals: bool
     flag_entropy_instead_u: bool
@@ -48,83 +57,97 @@ class _GadgetHeader:
     flag_ic_info: bool
     lpt_scalingfactor: float
     endian: str
-    npart: Any
-    npartTotal: Any
-    NallHW: Any
+    npart: onp.Array1D[np.uint32]
+    npartTotal: onp.Array1D[np.int32]
+    NallHW: onp.Array1D[np.int32]
 
     def __init__(
         self,
-        npart: Any,
-        mass: Any,
-        time: Any,
-        redshift: Any,
-        BoxSize: Any,
-        Omega0: Any,
-        OmegaLambda: Any,
-        HubbleParam: Any,
+        npart: _ParticleCounts,
+        mass: npt.ArrayLike,
+        time: float,
+        redshift: float,
+        BoxSize: float,
+        Omega0: float,
+        OmegaLambda: float,
+        HubbleParam: float,
         num_files: int = 1,
     ) -> None: ...
-    def serialize(self) -> Any: ...
+    def serialize(self) -> bytes: ...
 
 class _GadgetFile:
-    blocks: Any
+    blocks: dict[bytes, _GadgetBlock]
     endian: str
     format2: bool
-    block_names: Any
+    block_names: list[bytes]
     extra: int
-    header: Any
+    header: _GadgetHeader
 
-    def __init__(self, filename: Any) -> None: ...
-    def get_block_types(self, block: Any, npart: Any) -> Any: ...
-    def check_format(self, fd: Any) -> Any: ...
-    def read_block_foot(self, fd: Any) -> Any: ...
-    def read_block_head(self, fd: Any) -> Any: ...
-    def get_block(self, name: Any, p_type: Any, p_toread: Any) -> Any: ...
-    def get_block_parts(self, name: Any, p_type: Any) -> Any: ...
-    def get_start_part(self, name: Any, p_type: Any) -> Any: ...
-    def get_block_dims(self, name: Any) -> Any: ...
+    def __init__(self, filename: _Path) -> None: ...
+    def get_block_types(
+        self, block: _GadgetBlock, npart: _ParticleCounts
+    ) -> _ParticleTypes: ...
+    def check_format(self, fd: BinaryIO) -> None: ...
+    def read_block_foot(self, fd: BinaryIO) -> int: ...
+    def read_block_head(self, fd: BinaryIO) -> tuple[_BlockName, int]: ...
+    def get_block[T: np.generic](
+        self, name: _BlockName, p_type: int, p_toread: int
+    ) -> tuple[int, onp.Array1D[T]]: ...
+    def get_block_parts(self, name: _BlockName, p_type: int) -> int: ...
+    def get_start_part(self, name: _BlockName, p_type: int) -> int: ...
+    def get_block_dims(self, name: _BlockName) -> int: ...
     def write_block(
-        self, name: Any, p_type: Any, big_data: Any, filename: Any | None = None
-    ) -> Any: ...
+        self,
+        name: bytes,
+        p_type: int,
+        big_data: onp.ArrayND,
+        filename: _Path | None = None,
+    ) -> None: ...
     def add_file_block(
         self,
-        name: Any,
-        blocksize: Any,
+        name: _BlockName,
+        blocksize: int,
         partlen: int = 4,
-        dtype: Any = ...,
-        p_types: Any | None = None,
-    ) -> Any: ...
-    def write_block_header(self, name: Any, blocksize: Any) -> Any: ...
-    def write_block_footer(self, name: Any, blocksize: Any) -> Any: ...
-    def write_header(self, head_in: Any, filename: Any | None = None) -> Any: ...
+        dtype: npt.DTypeLike = ...,
+        p_types: _ParticleTypes | None = None,
+    ) -> None: ...
+    def write_block_header(self, name: bytes, blocksize: int) -> bytes: ...
+    def write_block_footer(self, name: _BlockName, blocksize: int) -> bytes: ...
+    def write_header(
+        self, head_in: _GadgetHeader, filename: _Path | None = None
+    ) -> None: ...
 
 class _GadgetWriteFile(_GadgetFile):
-    header: Any
+    header: _GadgetHeader
     endian: str
-    format2: Any
-    blocks: Any
+    format2: bool
+    blocks: dict[bytes, _GadgetBlock]
 
     def __init__(
         self,
-        filename: Any,
-        npart: Any,
-        block_names: Any,
-        header: Any,
+        filename: _Path,
+        npart: _ParticleCounts,
+        block_names: Sequence[_WriteBlock],
+        header: _GadgetHeader,
         format2: bool = True,
     ) -> None: ...
 
 class _WriteBlock:
-    partlen: Any
-    dtype: Any
-    types: Any
-    name: Any
+    partlen: int
+    dtype: npt.DTypeLike
+    types: _ParticleTypes
+    name: str
 
     def __init__(
-        self, partlen: int = 4, dtype: Any = ..., types: Any = ..., name: str = "    "
+        self,
+        partlen: int = 4,
+        dtype: npt.DTypeLike = ...,
+        types: _ParticleTypes = ...,
+        name: str = "    ",
     ) -> None: ...
 
 class GadgetSnap(SimSnap):
-    header: Any
+    header: _GadgetHeader
 
     def __init__(
         self,
@@ -133,8 +156,8 @@ class GadgetSnap(SimSnap):
         must_have_paramfile: bool = False,
         ignore_cosmo: bool = False,
     ) -> None: ...
-    def loadable_family_keys(self, fam: Any | None = None) -> Any: ...
-    def loadable_keys(self, fam: Any | None = None) -> Any: ...
-    def get_block_list(self) -> Any: ...
-    def get_block_parts(self, name: Any, family: Any) -> Any: ...
-    def check_headers(self, head1: Any, head2: Any) -> Any: ...
+    def loadable_family_keys(self, fam: Family | None = None) -> list[str]: ...
+    def loadable_keys(self, fam: Family | None = None) -> list[str]: ...
+    def get_block_list(self) -> list[str]: ...
+    def get_block_parts(self, name: str, family: Family) -> int: ...
+    def check_headers(self, head1: _GadgetHeader, head2: _GadgetHeader) -> bool: ...

@@ -1,9 +1,8 @@
-from typing import Any
-
 from optype import numpy as onp
 
-from . import HaloCatalogue as HaloCatalogue
-from .details import number_mapping as number_mapping
+from ..family import Family
+from ..snapshot import SimSnap
+from . import HaloCatalogue
 
 class SubhaloCatalogue(HaloCatalogue):
     def __init__(
@@ -11,10 +10,13 @@ class SubhaloCatalogue(HaloCatalogue):
         full_halo_catalogue: HaloCatalogue,
         subhalo_numbers: onp.AnyIntegerArray,
     ) -> None: ...
-    def load_all(self) -> Any: ...
+    def load_all(self) -> None: ...
     def get_group_array(
-        self, family: Any | None = None, use_index: bool = False, fill_value: int = -1
-    ) -> Any: ...
+        self,
+        family: Family | str | None = None,
+        use_index: bool = False,
+        fill_value: int = -1,
+    ) -> onp.AnyIntegerArray: ...
     def physical_units(
         self,
         distance: str = "kpc",
@@ -22,5 +24,5 @@ class SubhaloCatalogue(HaloCatalogue):
         mass: str = "Msol",
         persistent: bool = True,
         convert_parent: bool = False,
-    ) -> Any: ...
-    def load_copy(self, halo_number: Any) -> Any: ...
+    ) -> None: ...
+    def load_copy(self, halo_number: int) -> SimSnap: ...

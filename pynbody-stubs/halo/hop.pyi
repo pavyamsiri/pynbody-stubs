@@ -1,8 +1,13 @@
-from typing import Any
+from os import PathLike
 
-from .number_array import HaloNumberCatalogue as HaloNumberCatalogue
+import numpy as np
+
+from ..snapshot import SimSnap
+from .number_array import HaloNumberCatalogue
 
 class HOPCatalogue(HaloNumberCatalogue):
-    dtype: Any
+    dtype: type[np.int32]
 
-    def __init__(self, sim: Any, filename: Any | None = None) -> None: ...
+    def __init__(
+        self, sim: SimSnap, filename: str | PathLike[str] | None = None
+    ) -> None: ...

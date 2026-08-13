@@ -1,35 +1,42 @@
 import pathlib
-from collections.abc import Generator
-from typing import Any
+from collections.abc import Generator, Mapping, Sequence
 
-from .. import halo as halo
-from .. import units as units
-from .. import util as util
+import h5py
+import numpy as np
+from optype import numpy as onp
+
+from ..filt import Filter
 from .gadgethdf import GadgetHDFSnap as GadgetHDFSnap
 from .gadgethdf import _GadgetHdfMultiFileManager
 
+type _CellSelection = onp.AnyIntegerArray | Sequence[int]
+type _ScalarAttribute = np.generic | int | float | str | bytes
+
 class SwiftMultiFileManager(_GadgetHdfMultiFileManager):
     def __init__(
-        self, filename: pathlib.Path, take_cells: Any, take_region: Any, mode: str = "r"
+        self,
+        filename: pathlib.Path,
+        take_cells: _CellSelection | None,
+        take_region: Filter | None,
+        mode: str = "r",
     ) -> None: ...
-    def get_unit_attrs(self) -> Any: ...
-    def get_header_attrs(self) -> Any: ...
-    def is_virtual(self) -> Any: ...
+    def get_unit_attrs(self) -> h5py.AttributeManager: ...
+    def get_header_attrs(self) -> h5py.AttributeManager: ...
+    def is_virtual(self) -> bool: ...
     def iter_particle_groups_with_name(
-        self, hdf_family_name: Any
-    ) -> Generator[Any]: ...
+        self, hdf_family_name: str
+    ) -> Generator[h5py.Group]: ...
 
 class ExtractScalarWrapper:
-    underlying: Any
+    underlying: Mapping[str, object]
 
-    def __init__(self, underlying: Any) -> None: ...
-    def __getitem__(self, name: Any) -> Any: ...
+    def __init__(self, underlying: Mapping[str, object]) -> None: ...
+    def __getitem__(self, name: str) -> object: ...
 
 class SwiftSnap(GadgetHDFSnap):
     def __init__(
         self,
-        filename: Any,
-        take_swift_cells: Any | None = None,
-        take_region: Any | None = None,
+        filename: str | pathlib.Path,
+        take_swift_cells: _CellSelection | None = None,
+        take_region: Filter | None = None,
     ) -> None: ...
-    def halos(self, *args: Any, **kwargs: Any) -> Any: ...

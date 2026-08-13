@@ -1,5 +1,6 @@
 from typing import Any
 
+# NOTE: Matplotlib's dynamically configured artist and keyword APIs are not precisely typed.
 from ..array import SimArray as SimArray
 from ..units import NoUnit as NoUnit
 from ..util import deprecated as deprecated

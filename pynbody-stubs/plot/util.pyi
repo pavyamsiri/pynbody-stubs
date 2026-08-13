@@ -1,5 +1,6 @@
 from typing import Any
 
+# NOTE: Matplotlib's dynamically configured artist and keyword APIs are not precisely typed.
 import matplotlib.quiver
 
 from ..analysis import cosmology as cosmology

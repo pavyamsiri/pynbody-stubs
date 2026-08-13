@@ -1,18 +1,24 @@
-from typing import Any
+import numpy as np
 
-from . import HaloCatalogue as HaloCatalogue
-from .details.number_mapping import (
-    create_halo_number_mapper as create_halo_number_mapper,
-)
-from .details.particle_indices import HaloParticleIndices as HaloParticleIndices
+from ..array import SimArray
+from ..family import Family
+from ..snapshot import SimSnap
+from . import HaloCatalogue
 
 class HaloNumberCatalogue(HaloCatalogue):
     def __init__(
-        self, sim: Any, array: str = "grp", ignore: Any | None = None, **kwargs: Any
+        self,
+        sim: SimSnap,
+        array: str = "grp",
+        ignore: int | np.integer | None = None,
+        **kwargs: object,
     ) -> None: ...
     def get_group_array(
-        self, family: Any | None = None, use_index: bool = False, fill_value: int = -1
-    ) -> Any: ...
+        self,
+        family: Family | str | None = None,
+        use_index: bool = False,
+        fill_value: int = -1,
+    ) -> SimArray[np.integer]: ...
 
 class AmigaGrpCatalogue(HaloNumberCatalogue):
-    def __init__(self, sim: Any) -> None: ...
+    def __init__(self, sim: SimSnap) -> None: ...

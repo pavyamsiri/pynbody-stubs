@@ -1,25 +1,27 @@
-from typing import Any
+from os import PathLike
 
-from .. import units as units
-from ..array import SimArray as SimArray
-from . import HaloCatalogue as HaloCatalogue
-from .details import number_mapping as number_mapping
-from .details import particle_indices as particle_indices
-from .subhalo_catalogue import SubhaloCatalogue as SubhaloCatalogue
+import numpy as np
+from optype import numpy as onp
+
+from ..array import SimArray
+from ..snapshot import SimSnap
+from . import HaloCatalogue
 
 class SubfindCatalogue(HaloCatalogue):
-    dtype_int: Any
+    dtype_int: np.dtype[np.integer]
     dtype_flt: str
-    header: Any
+    header: tuple[int, ...]
 
     def __init__(
         self,
-        sim: Any,
-        filename: Any | None = None,
-        subs: Any | None = None,
+        sim: SimSnap,
+        filename: str | PathLike[str] | None = None,
+        subs: bool | None = None,
         subhalos: bool = False,
-        ordered: Any | None = None,
-        _inherit_data_from: Any | None = None,
+        ordered: bool | None = None,
+        _inherit_data_from: SubfindCatalogue | None = None,
     ) -> None: ...
-    def get_properties_one_halo(self, halo_number: Any) -> Any: ...
-    def get_properties_all_halos(self, with_units: bool = True) -> dict: ...
+    def get_properties_one_halo(self, halo_number: int) -> dict[str, object]: ...
+    def get_properties_all_halos(
+        self, with_units: bool = True
+    ) -> dict[str, onp.ArrayND | SimArray]: ...

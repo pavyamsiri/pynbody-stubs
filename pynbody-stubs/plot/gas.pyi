@@ -1,5 +1,6 @@
 from typing import Any
 
+# NOTE: Matplotlib's dynamically configured artist and keyword APIs are not precisely typed.
 from ..analysis import angmom as angmom
 from ..analysis import profile as profile
 from ..transformation import NullTransformation as NullTransformation

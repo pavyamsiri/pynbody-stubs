@@ -1,31 +1,31 @@
-from typing import Any
+from os import PathLike
 
-from .. import array as array
-from .. import config_parser as config_parser
-from .. import snapshot as snapshot
-from .. import units as units
-from ..snapshot import gadgethdf as gadgethdf
-from . import Halo as Halo
-from . import HaloCatalogue as HaloCatalogue
-from .details import number_mapping as number_mapping
-from .details import particle_indices as particle_indices
-from .subhalo_catalogue import SubhaloCatalogue as SubhaloCatalogue
+from optype import numpy as onp
+
+from ..array import SimArray
+from ..snapshot import SimSnap
+from . import HaloCatalogue
 
 class SubFindHDFHaloCatalogue(HaloCatalogue):
     def __init__(
         self,
-        sim: Any,
-        filename: Any | None = None,
-        subs: Any | None = None,
+        sim: SimSnap,
+        filename: str | PathLike[str] | None = None,
+        subs: bool | None = None,
         subhalos: bool = False,
-        _inherit_data_from: Any | None = None,
+        _inherit_data_from: SubFindHDFHaloCatalogue | None = None,
     ) -> None: ...
-    def get_properties_one_halo(self, halo_number: Any) -> Any: ...
-    def get_properties_all_halos(self, with_units: bool = True) -> dict: ...
+    def get_properties_one_halo(self, halo_number: int) -> dict[str, object]: ...
+    def get_properties_all_halos(
+        self, with_units: bool = True
+    ) -> dict[str, onp.ArrayND | SimArray]: ...
 
 class Gadget4SubfindHDFCatalogue(SubFindHDFHaloCatalogue):
     def __init__(
-        self, sim: Any, filename: Any | None = None, **kwargs: Any
+        self,
+        sim: SimSnap,
+        filename: str | PathLike[str] | None = None,
+        **kwargs: object,
     ) -> None: ...
 
 class ArepoSubfindHDFCatalogue(Gadget4SubfindHDFCatalogue): ...
