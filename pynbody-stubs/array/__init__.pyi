@@ -1,6 +1,6 @@
 from collections.abc import Callable, Sequence
 from types import EllipsisType
-from typing import Any, Self, SupportsIndex, override, overload
+from typing import Any, Self, SupportsIndex, overload, override
 
 import numpy as np
 from numpy import typing as npt

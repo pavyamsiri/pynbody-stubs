@@ -1,7 +1,7 @@
-from multiprocessing.pool import Pool
-
-from typing import overload
 from collections.abc import Callable, Iterable
+from multiprocessing.pool import Pool
+from typing import overload
+
 import numpy as np
 
 from .. import SimArray

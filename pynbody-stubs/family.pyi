@@ -1,5 +1,5 @@
-from typing import Final, Self
 from collections.abc import Generator
+from typing import Final, Self
 
 __all__: list[str] = [
     "Family",

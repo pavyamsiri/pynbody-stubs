@@ -70,7 +70,7 @@ import abc
 import fractions
 from collections import defaultdict
 from collections.abc import Callable, Sequence
-from typing import Any, NoReturn, Final, override
+from typing import Any, Final, NoReturn, override
 
 import numpy as np
 import optype.numpy as onp

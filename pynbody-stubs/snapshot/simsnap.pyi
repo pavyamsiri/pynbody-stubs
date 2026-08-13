@@ -10,8 +10,7 @@ from .. import units
 from ..array import SimArray
 from ..family import Family
 from ..transformation import Transformable
-from ..util import ExecutionControl
-from ..util import iter_subclasses
+from ..util import ExecutionControl, iter_subclasses
 from .util import ContainerWithPhysicalUnitsOption
 
 __all__: list[str] = ["SimSnap"]
@@ -28,9 +27,7 @@ type _ParticleSelection = (
     _Slice | Family | _Filter | onp.AnyBoolArray | _ParticleIndices | int
 )
 type _ArrayKey = str | tuple[str, _ParticleIndices | _Slice]
-type _DerivedArrayFn[T: np.generic] = Callable[
-    [SimSnap], onp.ArrayND[T] | SimArray[T]
-]
+type _DerivedArrayFn[T: np.generic] = Callable[[SimSnap], onp.ArrayND[T] | SimArray[T]]
 type _IndexOperation = Callable[
     [onp.Array1D[np.int64], onp.Array1D[np.int64]], onp.Array1D[np.int64]
 ]
@@ -70,9 +67,7 @@ class SimSnap(
         self, key: str, alternative: None = None
     ) -> SimArray[T] | None: ...
     @overload
-    def get[T: np.generic, D](
-        self, key: str, alternative: D
-    ) -> SimArray[T] | D: ...
+    def get[T: np.generic, D](self, key: str, alternative: D) -> SimArray[T] | D: ...
     def iterkeys(self) -> Iterator[str]: ...
     def __iter__(self) -> Iterator[str]: ...
     def itervalues(self) -> Iterator[SimArray[np.generic]]: ...
@@ -89,13 +84,11 @@ class SimSnap(
     def get_index_list(
         self, relative_to: SimSnap, of_particles: onp.Array1D[np.int64] | None = None
     ) -> onp.Array1D[np.int64]: ...
-
     def intersect(
         self, other: SimSnap, op: _IndexOperation = np.intersect1d
     ) -> SimSnap: ...
     def union(self, other: SimSnap) -> SimSnap: ...
     def setdiff(self, other: SimSnap) -> SimSnap: ...
-
     def conversion_context(self) -> dict[str, float]: ...
     def set_units_system(
         self,
@@ -127,7 +120,6 @@ class SimSnap(
         overwrite: bool = False,
         **kwargs: object,
     ) -> None: ...
-
     @classmethod
     def derived_array[T: np.generic](
         cls, fn: _DerivedArrayFn[T]
@@ -150,10 +142,8 @@ class SimSnap(
     def is_derived_array(self, name: str, fam: Family | None = None) -> bool: ...
     def unlink_array(self, name: str) -> None: ...
     def mean_by_mass(self, name: str) -> SimArray[np.generic]: ...
-
     @classmethod
     def decorator[R](cls, fn: Callable[[SimSnap], R]) -> Callable[[SimSnap], R]: ...
-
     def build_tree(
         self, num_threads: int | None = None, shared_mem: bool | None = None
     ) -> None: ...
@@ -162,6 +152,5 @@ class SimSnap(
         serialized_tree: tuple[int, float | None, np.ndarray, np.ndarray, int],
         num_threads: int | None = None,
     ) -> None: ...
-
     def __deepcopy__(self, memo: dict[int, object] | None = None) -> SimSnap: ...
     def get_copy_on_access_simsnap(self) -> SimSnap: ...

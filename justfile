@@ -3,7 +3,21 @@ set shell := ["bash", "-cu"]
 stubs := "pynbody-stubs"
 python := ".venv/bin/python"
 
-check: basedpyright basedmypy ty pyrefly
+check: format-check lint basedpyright basedmypy ty pyrefly
+
+ready:
+    just format
+    just check
+
+format:
+    .venv/bin/ruff check --fix {{stubs}}
+    .venv/bin/ruff format {{stubs}}
+
+format-check:
+    .venv/bin/ruff format --check {{stubs}}
+
+lint:
+    .venv/bin/ruff check {{stubs}}
 
 basedpyright:
     .venv/bin/basedpyright {{stubs}}
