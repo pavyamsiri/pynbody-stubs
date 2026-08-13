@@ -1,11 +1,8 @@
-from typing import Any
+from os import PathLike
 
-from .. import chunk as chunk
-from .. import family as family
-from .. import units as units
-from . import SimSnap as SimSnap
-from . import namemapper as namemapper
+from ..family import Family
+from .simsnap import SimSnap
 
 class NchiladaSnap(SimSnap):
-    def __init__(self, filename: Any, **kwargs: Any) -> None: ...
-    def loadable_keys(self, fam: Any | None = None) -> Any: ...
+    def __init__(self, filename: str | PathLike[str], **kwargs: object) -> None: ...
+    def loadable_keys(self, fam: Family | None = None) -> list[str]: ...

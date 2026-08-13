@@ -1,12 +1,15 @@
-from typing import Any
+from os import PathLike
 
-from .. import chunk as chunk
-from .. import family as family
-from .. import units as units
-from . import SimSnap as SimSnap
+from optype import numpy as onp
+
+from ..family import Family
+from .simsnap import SimSnap
 
 class AsciiSnap(SimSnap):
     def __init__(
-        self, filename: Any, take: Any | None = None, header: Any | None = None
+        self,
+        filename: str | PathLike[str],
+        take: onp.AnyIntegerArray | None = None,
+        header: str | None = None,
     ) -> None: ...
-    def loadable_keys(self, fam: Any | None = None) -> Any: ...
+    def loadable_keys(self, fam: Family | None = None) -> list[str]: ...

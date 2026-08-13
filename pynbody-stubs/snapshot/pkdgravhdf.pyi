@@ -1,14 +1,13 @@
-from typing import Any
+from logging import Logger
 
-from .. import config_parser as config_parser
-from .. import family as family
-from .. import units as units
+from h5py import AttributeManager
+
 from .gadgethdf import GadgetHDFSnap as GadgetHDFSnap
 from .gadgethdf import _GadgetHdfMultiFileManager
 
-logger: Any
+logger: Logger
 
 class _PkdgravHdfMultiFileManager(_GadgetHdfMultiFileManager):
-    def get_cosmo_attrs(self) -> Any: ...
+    def get_cosmo_attrs(self) -> AttributeManager: ...
 
 class PkdgravHDFSnap(GadgetHDFSnap): ...

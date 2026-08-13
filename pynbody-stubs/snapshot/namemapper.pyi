@@ -1,17 +1,28 @@
-from typing import Any
+from collections.abc import Callable
+from typing import Literal, overload
 
-from .. import config_parser as config_parser
+type _Name = str | bytes
+type _NameMap = dict[_Name, _Name]
+type _AlternateMap = dict[str, list[_Name]]
+type _Mapper = Callable[[_Name, bool], _Name]
 
+@overload
 def setup_name_maps(
-    config_name: Any, gadget_blocks: bool = False, with_alternates: bool = False
-) -> Any: ...
-def name_map_function(name_map: Any, rev_name_map: Any) -> Any: ...
+    config_name: str,
+    gadget_blocks: bool = False,
+    with_alternates: Literal[False] = False,
+) -> tuple[_NameMap, _NameMap]: ...
+@overload
+def setup_name_maps(
+    config_name: str, gadget_blocks: bool, with_alternates: Literal[True]
+) -> tuple[_NameMap, _NameMap, _AlternateMap]: ...
+def name_map_function(name_map: _NameMap, rev_name_map: _NameMap) -> _Mapper: ...
 
 class AdaptiveNameMapper:
     def __init__(
         self,
-        config_name: Any,
+        config_name: str,
         gadget_blocks: bool = False,
         return_all_format_names: bool = False,
     ) -> None: ...
-    def __call__(self, name: Any, reverse: bool = False) -> Any: ...
+    def __call__(self, name: _Name, reverse: bool = False) -> _Name | list[_Name]: ...

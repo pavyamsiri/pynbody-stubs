@@ -1,61 +1,68 @@
-from typing import Any
+from collections.abc import Callable, Iterable
+from logging import Logger
+from multiprocessing.pool import Pool
+from os import PathLike
 
-from .. import array as array
-from .. import config_parser as config_parser
-from .. import family as family
-from .. import units as units
-from ..analysis.cosmology import age as age
-from ..extern.cython_fortran_utils import FortranFile as FortranFile
-from . import SimSnap as SimSnap
-from . import namemapper as namemapper
+import numpy as np
 
-logger: Any
-multiprocess_num: Any
-multiprocess: Any
-remote_exec: Any
-remote_map: Any
-ramses_particle_header: Any
-ramses_amr_header: Any
-ramses_hydro_header: Any
-ramses_grav_header: Any
-ramses_rt_header: Any
-TYPE_MAP: Any
-particle_blocks: Any
-particle_format: Any
-hydro_blocks: Any
-grav_blocks: Any
-rt_blocks: Any
-particle_distinguisher: Any
-positive_typemap: Any
-negative_typemap: Any
+from ..array import SimArray
+from ..family import Family
+from .simsnap import SimSnap
+
+type _HeaderField = tuple[str, int, str]
+type _Header = tuple[_HeaderField, ...]
+
+logger: Logger
+multiprocess_num: int
+multiprocess: bool
+
+def remote_exec[**P, R](fn: Callable[P, R]) -> Callable[P, R]: ...
+def remote_map[R](
+    pool: Pool | None, fn: Callable[[object], R], *iterables: Iterable[object]
+) -> list[R]: ...
+
+ramses_particle_header: _Header
+ramses_amr_header: _Header
+ramses_hydro_header: _Header
+ramses_grav_header: _Header
+ramses_rt_header: _Header
+TYPE_MAP: dict[str, str]
+particle_blocks: list[str]
+particle_format: list[str]
+hydro_blocks: list[str]
+grav_blocks: list[str]
+rt_blocks: list[str]
+particle_distinguisher: list[str]
+positive_typemap: list[Family]
+negative_typemap: list[Family]
 
 class RamsesSnap(SimSnap):
-    reader_pool: Any
-    ncpu: Any
+    reader_pool: Pool | None
+    ncpu: int
 
     def __init__(
         self,
-        dirname: Any,
-        cpus: Any | None = None,
-        maxlevel: Any | None = None,
+        dirname: str | PathLike[str],
+        cpus: list[int] | None = None,
+        maxlevel: int | None = None,
         with_gas: bool = True,
         force_gas: bool = False,
-        times_are_proper: Any | None = None,
+        times_are_proper: bool | None = None,
         negative_iords_on_purpose: bool = False,
     ) -> None: ...
-    def loadable_keys(self, fam: Any | None = None) -> Any: ...
+    def loadable_keys(self, fam: Family | None = None) -> list[str]: ...
     @property
-    def is_cosmological(self) -> Any: ...
+    def is_cosmological(self) -> bool: ...
     @property
-    def is_not_cosmological(self) -> Any: ...
+    def is_not_cosmological(self) -> bool: ...
     @property
-    def has_negative_iords(self) -> Any: ...
+    def has_negative_iords(self) -> bool: ...
     @property
-    def has_potential_negative_iords_bug(self) -> Any: ...
+    def has_potential_negative_iords_bug(self) -> bool: ...
     @property
     def times_are_proper(self) -> bool: ...
     @times_are_proper.setter
-    def times_are_proper(self, value: Any) -> Any: ...
+    def times_are_proper(self, value: bool) -> None: ...
 
-def mass(sim: Any) -> Any: ...
-def temp(sim: Any) -> Any: ...
+def mass(sim: SimSnap) -> SimArray[np.floating]: ...
+def temp(sim: SimSnap) -> SimArray[np.floating]: ...
