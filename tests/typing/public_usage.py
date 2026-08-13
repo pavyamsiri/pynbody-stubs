@@ -14,6 +14,16 @@ from pynbody.transformation import Transformation
 
 snap = pynbody.new(dm=100, gas=50)
 assert_type(snap, SimSnap)
+assert_type(snap.dm, SimSnap)
+assert_type(snap.dark, SimSnap)
+assert_type(snap.star, SimSnap)
+assert_type(snap.s, SimSnap)
+assert_type(snap.gas, SimSnap)
+assert_type(snap.g, SimSnap)
+assert_type(snap.neutrino, SimSnap)
+assert_type(snap.neu, SimSnap)
+assert_type(snap.bh, SimSnap)
+assert_type(snap.gas_tracer, SimSnap)
 
 sphere = pynbody.filt.Sphere(0.5)
 combined = sphere & pynbody.filt.LowPass("mass", 5)

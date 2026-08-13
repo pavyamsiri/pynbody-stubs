@@ -47,6 +47,27 @@ class SimSnap(
     delay_promotion: ExecutionControl
     properties: dict[str, object]
 
+    dm: SimSnap
+    d: SimSnap
+    dark: SimSnap
+    star: SimSnap
+    stars: SimSnap
+    st: SimSnap
+    s: SimSnap
+    gas: SimSnap
+    g: SimSnap
+    neutrino: SimSnap
+    n: SimSnap
+    neu: SimSnap
+    bh: SimSnap
+    debris: SimSnap
+    gas_tracer: SimSnap
+    dm_tracer: SimSnap
+    star_tracer: SimSnap
+    cloud_tracer: SimSnap
+    debris_tracer: SimSnap
+    cloud: SimSnap
+
     @override
     def __init__(self) -> None: ...
     @property
