@@ -1,0 +1,4 @@
+interface:
+  display_name: "Modern Python Typing"
+  short_description: "Modern generics and precise NumPy array types"
+  default_prompt: "Use $modern-python-typing to add precise modern type annotations to this Python project."

@@ -1,5 +1,9 @@
 # Working on `pynbody-stubs`
 
+Use the repository-local `$modern-python-typing` skill in
+`.codex/skills/modern-python-typing/` for all annotation and stub work. The
+rules below specialize that reusable typing workflow for this package.
+
 ## Scope
 
 - Stub the public API of the installed `pynbody` version.
