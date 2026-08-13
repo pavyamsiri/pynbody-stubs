@@ -1,11 +1,11 @@
 import decimal
 import fractions
 import pathlib
-from collections.abc import Callable, Sequence, Iterable
+from collections.abc import Callable, Iterable, Sequence
 from io import IOBase
 from numbers import Rational
 from types import TracebackType
-from typing import Protocol, runtime_checkable, overload
+from typing import Literal, Protocol, overload, runtime_checkable
 
 import numpy as np
 import optype as opt
@@ -31,6 +31,9 @@ __all__: list[str] = [
     "random_rotation_matrix",
     "rational_matrix_inv",
     "set_array_if_not_same",
+    "sum",
+    "sum_if_gt",
+    "sum_if_lt",
     "thread_map",
 ]
 
@@ -140,6 +143,8 @@ def thread_map[R](func: Callable[..., R], *args: Iterable[object]) -> list[R]: .
 
 ### Thread map overloads end
 
+### deprecated begin
+
 class _Decorator(Protocol):
     def __call__[**P, R](self, func: Callable[P, R]) -> Callable[P, R]: ...
 
@@ -152,3 +157,40 @@ def deprecated(func: str, message: None = None) -> _Decorator: ...
 def deprecated(
     func: Callable[..., object] | str, message: str | None = None
 ) -> Callable[..., object] | _Decorator: ...
+
+### deprecated end
+
+type _IndicesOrSlice = (
+    slice[int | None, int | None, int | None] | onp.AnyIntegerArray | Sequence[int]
+)
+
+def grid_gen(
+    indices_or_slice: _IndicesOrSlice,
+    nx: opt.CanIndex,
+    ny: opt.CanIndex,
+    nz: opt.CanIndex,
+    pos: onp.Array2D[np.float64] | None = None,
+) -> onp.Array2D[np.float64]: ...
+def is_sorted(
+    A: onp.Array1D[np.float32 | np.float64 | np.int32 | np.int64],
+) -> Literal[-1, 0, 1]: ...
+def binary_search[
+    T1: np.float32 | np.float64,
+    T2: np.float32 | np.float64,
+    T3: np.float32 | np.float64,
+](
+    a: onp.Array1D[T1],
+    b: onp.Array1D[T2],
+    sorter: onp.Array1D[T3],
+    num_threads: int = -1,
+) -> onp.Array1D[T1]: ...
+def find_boundaries[T: np.float32 | np.float64](
+    ordered: onp.Array1D[T],
+) -> onp.Array1D[T]: ...
+def sum[T: np.float32 | np.float64](ar: onp.Array1D[T]) -> T: ...
+def sum_if_lt[T1: np.float32 | np.float64, T2: np.float32 | np.float64](
+    ar: onp.Array1D[T1], cmp_ar: onp.Array1D[T2], cmp_ar_val: opt.CanFloat
+) -> T1: ...
+def sum_if_gt[T1: np.float32 | np.float64, T2: np.float32 | np.float64](
+    ar: onp.Array1D[T1], cmp_ar: onp.Array1D[T2], cmp_ar_val: opt.CanFloat
+) -> T1: ...
