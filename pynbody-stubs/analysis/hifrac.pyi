@@ -1,0 +1,3 @@
+from typing import Any
+
+def calculate(sim: Any, ion: str = "hi", selfshield: bool = False) -> Any: ...

@@ -1,0 +1,13 @@
+from typing import Any
+
+from .simsnap import SimSnap as SimSnap
+
+class UnderlyingClassMixin:
+    def __init__(self, underlying_class: Any, *args: Any, **kwargs: Any) -> None: ...
+    def find_deriving_function(self, name: Any) -> Any: ...
+
+class CopyOnAccessSimSnap(UnderlyingClassMixin, SimSnap):
+    properties: Any
+
+    def __init__(self, base: SimSnap, underlying_class: Any | None = None) -> None: ...
+    def loadable_keys(self, fam: Any | None = None) -> Any: ...

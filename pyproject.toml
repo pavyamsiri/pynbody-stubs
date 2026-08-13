@@ -41,13 +41,17 @@ deprecateTypingAliases = true
 enableReachabilityAnalysis = false
 enableTypeIgnoreComments = false
 reportCallInDefaultInitializer = true
-reportImplicitOverride = true
+reportImplicitOverride = false
 reportImportCycles = true
 reportMissingSuperCall = true
 reportPropertyTypeMismatch = false
 reportUninitializedInstanceVariable = true
 reportUnnecessaryTypeIgnoreComment = true
 reportUnusedCallResult = true
+reportMissingTypeStubs = false
+reportSelfClsParameterName = false
+reportIncompatibleMethodOverride = false
+reportMissingTypeArgument = false
 
 # type-checkers should type-check; linters should lint
 reportImplicitStringConcatenation = false

@@ -1,0 +1,76 @@
+from abc import ABC, abstractmethod
+from typing import Any
+
+import numpy as np
+from numpy import typing as npt
+
+class HaloNumberMapper(ABC):
+    @abstractmethod
+    def number_to_index(
+        self, halo_number: int | npt.NDArray[np.integer[Any]]
+    ) -> int | npt.NDArray[np.integer[Any]]: ...
+    @abstractmethod
+    def index_to_number(
+        self, halo_index: int | npt.NDArray[np.integer[Any]]
+    ) -> int | npt.NDArray[np.integer[Any]]: ...
+    @abstractmethod
+    def __len__(self) -> Any: ...
+    @abstractmethod
+    def __iter__(self) -> Any: ...
+    @property
+    @abstractmethod
+    def all_numbers(self) -> Any: ...
+
+class MonotonicHaloNumberMapper(HaloNumberMapper):
+    def __init__(self, halo_numbers: npt.NDArray[np.integer[Any]]) -> None: ...
+    def number_to_index(
+        self, halo_number: int | npt.NDArray[np.integer[Any]]
+    ) -> int | npt.NDArray[np.integer[Any]]: ...
+    def index_to_number(
+        self, halo_index: int | npt.NDArray[np.integer[Any]]
+    ) -> int | npt.NDArray[np.integer[Any]]: ...
+    def __len__(self) -> int: ...
+    def __iter__(self) -> Any: ...
+    @property
+    def all_numbers(self) -> Any: ...
+
+class SimpleHaloNumberMapper(HaloNumberMapper):
+    zero_offset: Any
+    num_halos: Any
+
+    def __init__(self, zero_offset: Any, num_halos: Any) -> None: ...
+    def number_to_index(
+        self, halo_number: int | npt.NDArray[np.integer[Any]]
+    ) -> int | npt.NDArray[np.integer[Any]]: ...
+    def index_to_number(
+        self, halo_index: int | npt.NDArray[np.integer[Any]]
+    ) -> int | npt.NDArray[np.integer[Any]]: ...
+    def __len__(self) -> int: ...
+    def __iter__(self) -> Any: ...
+    @property
+    def all_numbers(self) -> Any: ...
+
+class NonMonotonicHaloNumberMapper(MonotonicHaloNumberMapper):
+    original_halo_numbers: Any
+    sorted_to_unsorted_index: Any
+    unsorted_to_sorted_index: Any
+
+    def __init__(
+        self,
+        halo_numbers_or_ordering: npt.NDArray[np.integer[Any]],
+        ordering: bool = False,
+        start_index: int = 0,
+    ) -> None: ...
+    def number_to_index(
+        self, halo_number: int | npt.NDArray[np.integer[Any]]
+    ) -> int | npt.NDArray[np.integer[Any]]: ...
+    def index_to_number(
+        self, halo_index: int | npt.NDArray[np.integer[Any]]
+    ) -> int | npt.NDArray[np.integer[Any]]: ...
+    def __iter__(self) -> Any: ...
+    @property
+    def all_numbers(self) -> Any: ...
+
+def create_halo_number_mapper(
+    halo_numbers: npt.NDArray[np.integer[Any]],
+) -> HaloNumberMapper: ...

@@ -1,0 +1,53 @@
+import abc
+from typing import Any
+
+from .. import util as util
+
+logger: Any
+
+class IonFractionTableBase(abc.ABC):
+    @abc.abstractmethod
+    def __init__(self) -> None: ...
+    @abc.abstractmethod
+    def calculate(self, simulation: Any, ion: str = "ovi") -> Any: ...
+
+class IonFractionTable(IonFractionTableBase):
+    def __init__(
+        self,
+        redshift_values: Any,
+        log_temp_values: Any,
+        log_den_values: Any,
+        tables: Any,
+    ) -> None: ...
+    def calculate(self, simulation: Any, ion: str = "ovi") -> Any: ...
+    def save(self, filename: Any) -> Any: ...
+    def plot(self, ion: str = "ovi", redshift: float = 0.0) -> Any: ...
+    @classmethod
+    def load(cls, filename: Any) -> Any: ...
+    @classmethod
+    def from_cloudy(
+        cls,
+        cloudy_path: Any,
+        table: str = "hm12",
+        redshift_range: Any = (0, 15),
+        num_redshifts: int = 10,
+        log_temp_range: Any = (2.0, 8.0),
+        num_temps: int = 10,
+        log_den_range: Any = (-8.0, 2.0),
+        num_dens: int = 10,
+    ) -> Any: ...
+
+class V1IonFractionTable(IonFractionTableBase):
+    def __init__(self, filename: Any | None = None) -> None: ...
+    def calculate(self, simulation: Any, ion: str = "ovi") -> Any: ...
+
+class V1DuffyIonFractionTable(V1IonFractionTable):
+    def __init__(self, selfshield: bool = False) -> None: ...
+    def calculate(self, simulation: Any, ion: str = "ovi") -> Any: ...
+
+class IonTableContext(util.SettingControl):
+    def __init__(self, ion_table: Any) -> None: ...
+
+def get_current_ion_table() -> IonFractionTableBase: ...
+def use_custom_ion_table(path_or_table: Any) -> Any: ...
+def calculate(sim: Any, ion: str = "OVI") -> Any: ...
