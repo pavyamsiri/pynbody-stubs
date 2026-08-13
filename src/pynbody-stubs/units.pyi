@@ -1,4 +1,70 @@
-__all__: list[str] = []
+__all__: list[str] = [
+    "CompositeUnit",
+    "Fraction",
+    "IrreducibleUnit",
+    "NamedUnit",
+    "NoUnit",
+    "Unit",
+    "UnitBase",
+    "UnitsException",
+    "get_item_with_unit",
+    "has_unit",
+    "has_units",
+    "is_unit",
+    "is_unit_like",
+    "no_unit",
+    "takes_arg_in_units",
+    # dynamically-registered irreducible and named units
+    "G",
+    "GHz",
+    "Gpc",
+    "Gyr",
+    "Hz",
+    "J",
+    "Jy",
+    "K",
+    "MHz",
+    "MeV",
+    "Mpc",
+    "Msol",
+    "Myr",
+    "N",
+    "Pa",
+    "THz",
+    "W",
+    "a",
+    "aform",
+    "angst",
+    "arcmin",
+    "arcsec",
+    "au",
+    "c",
+    "cm",
+    "deg",
+    "dyn",
+    "eV",
+    "erg",
+    "g",
+    "h",
+    "hP",
+    "k",
+    "kHz",
+    "keV",
+    "kg",
+    "km",
+    "kpc",
+    "kyr",
+    "m",
+    "m_e",
+    "m_p",
+    "mm",
+    "nm",
+    "pc",
+    "rad",
+    "s",
+    "sr",
+    "yr",
+]
 
 import abc
 import fractions
@@ -188,3 +254,54 @@ def get_item_with_unit(
 ) -> onp.Array[tuple[int, ...], np.generic]: ...
 def is_unit(obj: object) -> bool: ...
 def is_unit_like(obj: object) -> bool: ...
+
+# Named units
+G: Final[NamedUnit]
+GHz: Final[NamedUnit]
+Gpc: Final[NamedUnit]
+Gyr: Final[NamedUnit]
+Hz: Final[NamedUnit]
+J: Final[NamedUnit]
+Jy: Final[NamedUnit]
+K: Final[NamedUnit]
+MHz: Final[NamedUnit]
+MeV: Final[NamedUnit]
+Mpc: Final[NamedUnit]
+Msol: Final[NamedUnit]
+Myr: Final[NamedUnit]
+N: Final[NamedUnit]
+Pa: Final[NamedUnit]
+THz: Final[NamedUnit]
+W: Final[NamedUnit]
+a: Final[NamedUnit]
+aform: Final[NamedUnit]
+angst: Final[NamedUnit]
+arcmin: Final[NamedUnit]
+arcsec: Final[NamedUnit]
+au: Final[NamedUnit]
+c: Final[NamedUnit]
+cm: Final[NamedUnit]
+deg: Final[NamedUnit]
+dyn: Final[NamedUnit]
+eV: Final[NamedUnit]
+erg: Final[NamedUnit]
+g: Final[NamedUnit]
+h: Final[NamedUnit]
+hP: Final[NamedUnit]
+k: Final[NamedUnit]
+kHz: Final[NamedUnit]
+keV: Final[NamedUnit]
+kg: Final[NamedUnit]
+km: Final[NamedUnit]
+kpc: Final[NamedUnit]
+kyr: Final[NamedUnit]
+m: Final[NamedUnit]
+m_e: Final[NamedUnit]
+m_p: Final[NamedUnit]
+mm: Final[NamedUnit]
+nm: Final[NamedUnit]
+pc: Final[NamedUnit]
+rad: Final[NamedUnit]
+s: Final[NamedUnit]
+sr: Final[NamedUnit]
+yr: Final[NamedUnit]
