@@ -25,7 +25,7 @@ type _SliceType = slice[int | None, int | None, int | None]
 type _IndexArray = onp.AnyIntegerArray | Sequence[int]
 type _IndexOrSlice = _IndexArray | _SliceType
 
-class SimArray[T: np.generic](np.ndarray[tuple[Any, ...], np.dtype[T]]):
+class SimArray[T: np.generic = np.generic](np.ndarray[tuple[Any, ...], np.dtype[T]]):
     @property
     def ancestor(self) -> SimArray[T]: ...
     @property

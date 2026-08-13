@@ -4,7 +4,7 @@ from typing import Literal
 import numpy as np
 from optype import numpy as onp
 
-from .. import transformation, units
+from .. import transformation, units, array
 from ..family import Family
 from ..util import iter_subclasses
 from .util import ContainerWithPhysicalUnitsOption
@@ -13,7 +13,9 @@ __all__: list[str] = ["SimSnap"]
 
 type _SliceType = slice[int | None, int | None, int | None]
 type _UnitConvertible = units.UnitBase | str | int | float
-type _DerivedArrayFn = Callable[[SimSnap], onp.Array1D[np.float64] | array.SimArray]
+type _DerivedArrayFn[T: np.generic] = Callable[
+    [SimSnap], onp.Array1D[np.float64] | array.SimArray[T]
+]
 
 class SimSnap(
     ContainerWithPhysicalUnitsOption,
