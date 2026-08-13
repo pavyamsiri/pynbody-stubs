@@ -11,6 +11,8 @@ import numpy as np
 import optype as opt
 from optype import numpy as onp
 
+from . import indexing_tricks, iter_subclasses
+
 __all__: list[str] = [
     "ExecutionControl",
     "SettingControl",
